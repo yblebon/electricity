@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Consumption Cost Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Electricity Consumption Cost Calculator</h1>
+        <label for="phoneHours">Phone Charging Hours (5W):</label>
+        <input type="number" id="phoneHours" min="0" step="0.1" value="0" placeholder="Enter hours">
+        
+        <label for="laptopHours">Laptop Charging Hours (65W):</label>
+        <input type="number" id="laptopHours" min="0" step="0.1" value="0" placeholder="Enter hours">
+        
+        <label for="ipadHours">iPad Charging Hours (20W):</label>
+        <input type="number" id="ipadHours" min="0" step="0.1" value="0" placeholder="Enter hours">
+        
+        <label for="electricityRate">Electricity Rate (€/kWh):</label>
+        <input type="number" id="electricityRate" min="0" step="0.01" value="0.30" placeholder="Enter rate in €/kWh">
+        
+        <button onclick="calculateConsumption()">Calculate Total Cost</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateConsumption() {
+            // Power consumption rates in watts
+            const phoneWatts = 5; // Typical phone charger
+            const laptopWatts = 65; // Typical laptop charger
+            const ipadWatts = 20; // Typical iPad charger
+
+            // Get hours and electricity rate from input fields
+            const phoneHours = parseFloat(document.getElementById('phoneHours').value) || 0;
+            const laptopHours = parseFloat(document.getElementById('laptopHours').value) || 0;
+            const ipadHours = parseFloat(document.getElementById('ipadHours').value) || 0;
+            const electricityRate = parseFloat(document.getElementById('electricityRate').value) || 0;
+
+            // Calculate energy consumption in watt-hours (Wh)
+            const phoneConsumption = phoneWatts * phoneHours;
+            const laptopConsumption = laptopWatts * laptopHours;
+            const ipadConsumption = ipadWatts * ipadHours;
+            const totalConsumptionWh = phoneConsumption + laptopConsumption + ipadConsumption;
+
+            // Convert to kilowatt-hours (kWh)
+            const totalConsumptionKWh = totalConsumptionWh / 1000;
+
+            // Calculate cost in euros
+            const totalCost = totalConsumptionKWh * electricityRate;
+
+            // Display result
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <strong>Consumption Details:</strong><br>
+                Phone: ${phoneConsumption.toFixed(2)} Wh<br>
+                Laptop: ${laptopConsumption.toFixed(2)} Wh<br>
+                iPad: ${ipadConsumption.toFixed(2)} Wh<br>
+                Total: ${totalConsumptionWh.toFixed(2)} Wh (${totalConsumptionKWh.toFixed(4)} kWh)<br>
+                <strong>Total Cost: €${totalCost.toFixed(2)}</strong>
+            `;
+        }
+    </script>
+</body>
+</html>
